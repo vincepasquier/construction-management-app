@@ -1,0 +1,13 @@
+<title>PRISM</title>
+<style>
+  /* Fond de la page aux couleurs de l'application, dans les deux thèmes ; l'application peint le reste */
+  :root { --fond: #f8fafc; --texte: #1e293b; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fond: #020617; --texte: #e2e8f0; color-scheme: dark } }
+  :root[data-theme="dark"] { --fond: #020617; --texte: #e2e8f0; color-scheme: dark }
+  html, body, #root { height: 100%; }
+  body { background: var(--fond); color: var(--texte); }
+  #attente { display: flex; height: 100%; align-items: center; justify-content: center; font: 14px system-ui, sans-serif; opacity: .6; }
+</style>
+<link rel="stylesheet" href="prism.css">
+<div id="root"><p id="attente">Préparation de la démonstration…</p></div>
+<script type="module" src="prism.js"></script>

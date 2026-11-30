@@ -11,6 +11,8 @@
     "build": "tsc -b && vite build",
     "start": "NODE_ENV=production tsx serveur/index.ts",
     "artefact": "vite build --mode artefact",
+    "verifier": "node verification/tournee.cjs",
+    "verifier:artefact": "node verification/artefact.cjs",
     "typecheck": "tsc -b",
     "lint": "eslint src serveur",
     "test": "vitest run",

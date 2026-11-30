@@ -7,6 +7,10 @@ tout type de projet (numérique, investissement, organisation, construction) et 
 C'est une réécriture complète de `plateforme/` (Chantier+), qui reste dans le dépôt comme référence et
 n'est pas modifiée. PRISM reste une **preuve de concept** : les données vivent dans le navigateur.
 
+Le **cahier des charges** est dans [`docs/CAHIER-DES-CHARGES.md`](docs/CAHIER-DES-CHARGES.md) : ce que fait
+l'application, ses règles de gestion, ce qui manque, la suite proposée et l'état de chaque exigence du
+groupe. Les règles de travail sur le dépôt sont dans [`../CLAUDE.md`](../CLAUDE.md).
+
 ## Lancer
 
 **Sans rien installer d'autre que Node.js** : ouvrir `pret-a-lancer/` et double-cliquer sur `LANCER.bat`
@@ -29,6 +33,15 @@ npm run dev        # application http://localhost:5173 + relais IA http://localh
 | `npm run pret-a-lancer` | Régénère `pret-a-lancer/` (application compilée + serveur en un fichier) |
 
 Ces quatre contrôles tournent à chaque envoi (`.github/workflows/prism.yml`).
+
+Trois outils complètent ces contrôles ; les deux premiers demandent Playwright, qui n'est pas une dépendance
+du projet (voir l'en-tête des scripts) :
+
+| Commande | Rôle |
+|---|---|
+| `npm run verifier -- http://localhost:8790` | Tournée dans un navigateur : chaque écran de chaque projet de la démonstration, au bureau et au téléphone |
+| `npm run verifier:artefact` | La version artefact, servie seule, avec une visionneuse simulée |
+| `SORTIE_EXEMPLES=dossier npx vitest run src/donnees/demo/portefeuille/exemples` | Écrit en Word tous les documents que produit l'application pour la démonstration |
 
 Réglages du serveur, dans `.env` (modèle : `.env.example`) :
 
